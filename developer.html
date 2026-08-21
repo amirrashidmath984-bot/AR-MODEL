@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Developer | Siinaaf School Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --bg:#f1f5f9;
+    --white:#fff;
+    --border:#e2e8f0;
+    --danger:#dc2626;
+    --success:#16a34a;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* ================= LOGIN ================= */
+
+.login-screen{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:
+    radial-gradient(circle at 15% 20%,rgba(37,99,235,.18),transparent 30%),
+    radial-gradient(circle at 85% 80%,rgba(124,58,237,.18),transparent 30%);
+}
+
+.login-card{
+    width:100%;
+    max-width:420px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+
+    box-shadow:0 25px 70px rgba(15,23,42,.12);
+}
+
+.login-logo{
+    width:65px;
+    height:65px;
+    margin:auto;
+    margin-bottom:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    color:white;
+    font-size:28px;
+    font-weight:900;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.login-card h1{
+    font-size:25px;
+    margin-bottom:8px;
+}
+
+.login-card p{
+    color:var(--muted);
+    font-size:12px;
+    margin-bottom:25px;
+}
+
+.login-input{
+    width:100%;
+    height:50px;
+
+    border:1px solid var(--border);
+    border-radius:12px;
+
+    padding:0 15px;
+
+    outline:none;
+
+    text-align:center;
+    letter-spacing:5px;
+    font-size:15px;
+}
+
+.login-input:focus{
+    border-color:var(--primary);
+}
+
+.login-btn{
+    width:100%;
+    height:50px;
+    margin-top:12px;
+
+    border:0;
+    border-radius:12px;
+
+    color:white;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.login-error{
+    display:none;
+    color:var(--danger);
+    font-size:12px;
+    margin-top:12px;
+}
+
+.back-home{
+    display:inline-block;
+    margin-top:20px;
+
+    color:var(--primary);
+    text-decoration:none;
+    font-size:12px;
+    font-weight:bold;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+    display:none;
+    min-height:100vh;
+}
+
+.topbar{
+    height:70px;
+
+    background:white;
+    border-bottom:1px solid var(--border);
+
+    padding:0 5%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.top-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.top-logo{
+    width:40px;
+    height:40px;
+
+    border-radius:12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-weight:900;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.top-brand h2{
+    font-size:16px;
+}
+
+.top-brand span{
+    display:block;
+    margin-top:2px;
+
+    color:var(--muted);
+    font-size:10px;
+}
+
+.logout-btn{
+    border:0;
+
+    background:#fee2e2;
+    color:#b91c1c;
+
+    padding:9px 13px;
+
+    border-radius:9px;
+
+    font-size:11px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* MAIN */
+
+.dashboard-main{
+    max-width:1250px;
+    margin:auto;
+
+    padding:35px 5% 80px;
+}
+
+.welcome{
+    margin-bottom:30px;
+}
+
+.welcome h1{
+    font-size:30px;
+    margin-bottom:7px;
+}
+
+.welcome p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+
+    margin-bottom:30px;
+}
+
+.stat{
+    background:white;
+
+    border:1px solid var(--border);
+    border-radius:17px;
+
+    padding:20px;
+}
+
+.stat-icon{
+    font-size:22px;
+    margin-bottom:10px;
+}
+
+.stat-number{
+    font-size:25px;
+    font-weight:900;
+}
+
+.stat-label{
+    margin-top:4px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+
+/* TABS */
+
+.tabs{
+    display:flex;
+    gap:8px;
+
+    overflow-x:auto;
+
+    margin-bottom:20px;
+}
+
+.tab{
+    flex-shrink:0;
+
+    border:1px solid var(--border);
+
+    background:white;
+
+    padding:11px 15px;
+
+    border-radius:10px;
+
+    font-size:11px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.tab.active{
+    color:white;
+    border-color:transparent;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+
+/* PANEL */
+
+.panel{
+    display:none;
+
+    background:white;
+
+    border:1px solid var(--border);
+    border-radius:20px;
+
+    padding:25px;
+}
+
+.panel.active{
+    display:block;
+}
+
+.panel-header{
+    margin-bottom:20px;
+}
+
+.panel-header h2{
+    font-size:20px;
+}
+
+.panel-header p{
+    margin-top:5px;
+    color:var(--muted);
+    font-size:11px;
+}
+
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+
+    color:#475569;
+
+    font-size:11px;
+    font-weight:bold;
+
+    margin-bottom:7px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    padding:12px;
+
+    outline:none;
+
+    font-family:inherit;
+    font-size:12px;
+}
+
+textarea{
+    min-height:110px;
+    resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:var(--primary);
+}
+
+
+/* BUTTONS */
+
+.primary-btn{
+    border:0;
+
+    background:linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color:white;
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    font-size:11px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.secondary-btn{
+    border:0;
+
+    background:#eff6ff;
+    color:var(--primary);
+
+    padding:10px 15px;
+
+    border-radius:9px;
+
+    font-size:11px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.danger-btn{
+    border:0;
+
+    background:#fee2e2;
+    color:#b91c1c;
+
+    padding:8px 11px;
+
+    border-radius:8px;
+
+    font-size:10px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+
+/* SMART IMPORT */
+
+.import-box{
+    margin-top:20px;
+
+    padding:20px;
+
+    border:1px solid #bfdbfe;
+
+    border-radius:15px;
+
+    background:#f8fbff;
+}
+
+.import-box h3{
+    font-size:16px;
+    margin-bottom:6px;
+}
+
+.import-box p{
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.6;
+    margin-bottom:15px;
+}
+
+.import-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+
+/* PREVIEW */
+
+.preview-area{
+    display:none;
+    margin-top:25px;
+}
+
+.preview-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:15px;
+}
+
+.preview-header h3{
+    font-size:17px;
+}
+
+.preview-card{
+    border:1px solid var(--border);
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:10px;
+
+    background:white;
+}
+
+.preview-card h4{
+    font-size:13px;
+    margin-bottom:10px;
+}
+
+.preview-option{
+    padding:7px 10px;
+
+    background:#f8fafc;
+
+    border-radius:7px;
+
+    margin:4px 0;
+
+    font-size:11px;
+}
+
+.preview-answer{
+    color:var(--success);
+
+    font-weight:bold;
+
+    margin-top:10px;
+
+    font-size:11px;
+}
+
+.preview-explanation{
+    color:var(--muted);
+
+    margin-top:6px;
+
+    font-size:10px;
+}
+
+
+/* CONTENT LIST */
+
+.content-list{
+    margin-top:30px;
+
+    display:grid;
+    gap:10px;
+}
+
+.content-item{
+    border:1px solid var(--border);
+    border-radius:13px;
+
+    padding:15px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:15px;
+}
+
+.content-info{
+    min-width:0;
+}
+
+.content-info h3{
+    font-size:13px;
+    margin-bottom:5px;
+}
+
+.content-info p{
+    color:var(--muted);
+    font-size:10px;
+
+    line-height:1.5;
+
+    max-width:650px;
+}
+
+.content-meta{
+    color:var(--primary);
+
+    font-size:9px;
+    font-weight:bold;
+
+    margin-top:6px;
+}
+
+
+/* MESSAGE */
+
+.message{
+    display:none;
+
+    position:fixed;
+
+    right:20px;
+    bottom:20px;
+
+    background:#0f172a;
+    color:white;
+
+    padding:13px 17px;
+
+    border-radius:12px;
+
+    font-size:11px;
+
+    z-index:1000;
+}
+
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .dashboard-main{
+        padding:28px 4% 60px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .full{
+        grid-column:auto;
+    }
+
+    .panel{
+        padding:18px;
+    }
+
+    .content-item{
+        align-items:flex-start;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- LOGIN -->
+<!-- ================================================= -->
+
+<section class="login-screen" id="loginScreen">
+
+    <div class="login-card">
+
+        <div class="login-logo">
+            S
+        </div>
+
+        <h1>
+            Developer Access
+        </h1>
+
+        <p>
+            Siinaaf School Hub
+        </p>
+
+        <input
+            id="password"
+            class="login-input"
+            type="password"
+            placeholder="PASSWORD"
+        >
+
+        <button
+            class="login-btn"
+            onclick="login()"
+        >
+            🔐 ENTER DASHBOARD
+        </button>
+
+        <div
+            class="login-error"
+            id="loginError"
+        >
+            Incorrect password.
+        </div>
+
+        <a
+            href="index.html"
+            class="back-home"
+        >
+            ← Back to Home
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- DASHBOARD -->
+<!-- ================================================= -->
+
+<section class="dashboard" id="dashboard">
+
+<header class="topbar">
+
+    <div class="top-brand">
+
+        <div class="top-logo">
+            S
+        </div>
+
+        <div>
+
+            <h2>
+                Siinaaf Developer
+            </h2>
+
+            <span>
+                Content Management System
+            </span>
+
+        </div>
+
+    </div>
+
+    <button
+        class="logout-btn"
+        onclick="logout()"
+    >
+        Logout
+    </button>
+
+</header>
+
+
+<main class="dashboard-main">
+
+
+<section class="welcome">
+
+    <h1>
+        Developer Dashboard
+    </h1>
+
+    <p>
+        Manage your educational content from one place.
+    </p>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            📝
+        </div>
+
+        <div
+            class="stat-number"
+            id="noteCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Notes
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            ❓
+        </div>
+
+        <div
+            class="stat-number"
+            id="questionCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Questions
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            📚
+        </div>
+
+        <div
+            class="stat-number"
+            id="libraryCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Library
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            🖼️
+        </div>
+
+        <div
+            class="stat-number"
+            id="galleryCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            Gallery
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TABS -->
+
+<div class="tabs">
+
+    <button
+        class="tab active"
+        onclick="showPanel('questions',this)"
+    >
+        ❓ Questions
+    </button>
+
+    <button
+        class="tab"
+        onclick="showPanel('notes',this)"
+    >
+        📝 Notes
+    </button>
+
+    <button
+        class="tab"
+        onclick="showPanel('library',this)"
+    >
+        📚 Library
+    </button>
+
+    <button
+        class="tab"
+        onclick="showPanel('gallery',this)"
+    >
+        🖼️ Gallery
+    </button>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- QUESTIONS -->
+<!-- ================================================= -->
+
+<section
+    class="panel active"
+    id="questionsPanel"
+>
+
+    <div class="panel-header">
+
+        <h2>
+            Question Manager
+        </h2>
+
+        <p>
+            Add questions manually or paste many questions at once.
+        </p>
+
+    </div>
+
+
+    <!-- SMART IMPORT -->
+
+    <div class="import-box">
+
+        <h3>
+            ⚡ Smart Question Import
+        </h3>
+
+        <p>
+            Paste your questions below. The system automatically
+            detects question numbers, A/B/C/D options, answers
+            and explanations.
+        </p>
+
+
+        <textarea
+            id="bulkQuestionText"
+            placeholder="Example:
+
+1. What is the powerhouse of the cell?
+
+A. Nucleus
+B. Ribosome
+C. Mitochondrion
+D. Golgi apparatus
+
+Answer: C
+
+Explanation: Mitochondria produce ATP.
+
+2. Which gas is released during photosynthesis?
+
+A. Oxygen
+B. Nitrogen
+C. Carbon dioxide
+D. Hydrogen
+
+Answer: A"
+        ></textarea>
+
+
+        <div class="import-buttons">
+
+            <button
+                class="secondary-btn"
+                onclick="previewQuestions()"
+            >
+                👁 Preview
+            </button>
+
+            <button
+                class="primary-btn"
+                onclick="importQuestions()"
+            >
+                ⚡ Import All
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="clearImporter()"
+            >
+                Clear
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUESTION SETTINGS -->
+
+    <div
+        class="form-grid"
+        style="margin-top:20px;"
+    >
+
+        <div class="form-group">
+
+            <label>
+                Subject
+            </label>
+
+            <select id="bulkSubject">
+
+                <option>
+                    Mathematics
+                </option>
+
+                <option>
+                    Physics
+                </option>
+
+                <option>
+                    Chemistry
+                </option>
+
+                <option>
+                    Biology
+                </option>
+
+                <option>
+                    English
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Difficulty
+            </label>
+
+            <select id="bulkDifficulty">
+
+                <option>
+                    Easy
+                </option>
+
+                <option>
+                    Medium
+                </option>
+
+                <option>
+                    Hard
+                </option>
+
+                <option>
+                    Entrance Exam
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <!-- PREVIEW -->
+
+    <div
+        class="preview-area"
+        id="questionPreview"
+    >
+
+        <div class="preview-header">
+
+            <h3>
+                Preview
+            </h3>
+
+            <span
+                id="previewCount"
+                style="
+                font-size:11px;
+                color:#64748b;
+                "
+            >
+                0 questions
+            </span>
+
+        </div>
+
+        <div id="previewList"></div>
+
+    </div>
+
+
+    <!-- SAVED QUESTIONS -->
+
+    <div class="content-list" id="questionsList"></div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- NOTES -->
+<!-- ================================================= -->
+
+<section
+    class="panel"
+    id="notesPanel"
+>
+
+    <div class="panel-header">
+
+        <h2>
+            📝 Smart Note Manager
+        </h2>
+
+        <p>
+            Paste a complete note and save it as one learning resource.
+        </p>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>
+                Title
+            </label>
+
+            <input
+                id="noteTitle"
+                placeholder="e.g. Biology Unit 2"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Subject
+            </label>
+
+            <select id="noteSubject">
+
+                <option>
+                    Mathematics
+                </option>
+
+                <option>
+                    Physics
+                </option>
+
+                <option>
+                    Chemistry
+                </option>
+
+                <option>
+                    Biology
+                </option>
+
+                <option>
+                    English
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Grade
+            </label>
+
+            <select id="noteGrade">
+
+                <option>
+                    Grade 9
+                </option>
+
+                <option>
+                    Grade 10
+                </option>
+
+                <option>
+                    Grade 11
+                </option>
+
+                <option>
+                    Grade 12
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Topic
+            </label>
+
+            <input
+                id="noteTopic"
+                placeholder="e.g. Genetics"
+            >
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <label>
+                Note Content
+            </label>
+
+            <textarea
+                id="noteContent"
+                placeholder="Paste your complete note here..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <button
+                class="primary-btn"
+                onclick="addNote()"
+            >
+                + Save Note
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="content-list"
+        id="notesList"
+    ></div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- LIBRARY -->
+<!-- ================================================= -->
+
+<section
+    class="panel"
+    id="libraryPanel"
+>
+
+    <div class="panel-header">
+
+        <h2>
+            📚 Digital Library
+        </h2>
+
+        <p>
+            Add PDF links and other learning resources.
+        </p>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>
+                Resource Title
+            </label>
+
+            <input
+                id="libraryTitle"
+                placeholder="Grade 12 Chemistry Book"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Subject
+            </label>
+
+            <select id="librarySubject">
+
+                <option>
+                    Mathematics
+                </option>
+
+                <option>
+                    Physics
+                </option>
+
+                <option>
+                    Chemistry
+                </option>
+
+                <option>
+                    Biology
+                </option>
+
+                <option>
+                    English
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                id="libraryDescription"
+                placeholder="Description..."
+            ></textarea>
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <label>
+                PDF / Resource URL
+            </label>
+
+            <input
+                id="libraryURL"
+                placeholder="https://..."
+            >
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <button
+                class="primary-btn"
+                onclick="addLibrary()"
+            >
+                + Add Resource
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="content-list"
+        id="libraryList"
+    ></div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- GALLERY -->
+<!-- ================================================= -->
+
+<section
+    class="panel"
+    id="galleryPanel"
+>
+
+    <div class="panel-header">
+
+        <h2>
+            🖼️ Gallery Manager
+        </h2>
+
+        <p>
+            Add school and educational images.
+        </p>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label>
+                Image Title
+            </label>
+
+            <input
+                id="galleryTitle"
+                placeholder="Science Laboratory"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Category
+            </label>
+
+            <select id="galleryCategory">
+
+                <option>
+                    School
+                </option>
+
+                <option>
+                    Education
+                </option>
+
+                <option>
+                    Events
+                </option>
+
+                <option>
+                    Students
+                </option>
+
+                <option>
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <label>
+                Image URL
+            </label>
+
+            <input
+                id="galleryURL"
+                placeholder="https://..."
+            >
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <label>
+                Description
+            </label>
+
+            <textarea
+                id="galleryDescription"
+            ></textarea>
+
+        </div>
+
+
+        <div class="form-group full">
+
+            <button
+                class="primary-btn"
+                onclick="addGallery()"
+            >
+                + Add Image
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="content-list"
+        id="galleryList"
+    ></div>
+
+</section>
+
+
+</main>
+
+</section>
+
+
+<div
+    class="message"
+    id="message"
+></div>
+
+
+<script>
+
+/* ================================================= */
+/* SETTINGS */
+/* ================================================= */
+
+const PASSWORD = "1996";
+
+
+/* ================================================= */
+/* LOGIN */
+/* ================================================= */
+
+function login(){
+
+    const password =
+        document.getElementById("password").value;
+
+    if(password === PASSWORD){
+
+        sessionStorage.setItem(
+            "siinaafDeveloper",
+            "true"
+        );
+
+        openDashboard();
+
+    }else{
+
+        document.getElementById(
+            "loginError"
+        ).style.display = "block";
+
+    }
+
+}
+
+
+document
+.getElementById("password")
+.addEventListener("keydown",function(e){
+
+    if(e.key === "Enter"){
+        login();
+    }
+
+});
+
+
+function openDashboard(){
+
+    document.getElementById(
+        "loginScreen"
+    ).style.display = "none";
+
+    document.getElementById(
+        "dashboard"
+    ).style.display = "block";
+
+    refreshDashboard();
+
+}
+
+
+function logout(){
+
+    sessionStorage.removeItem(
+        "siinaafDeveloper"
+    );
+
+    location.reload();
+
+}
+
+
+if(
+    sessionStorage.getItem(
+        "siinaafDeveloper"
+    ) === "true"
+){
+
+    openDashboard();
+
+}
+
+
+/* ================================================= */
+/* LOCAL STORAGE */
+/* ================================================= */
+
+function getData(key){
+
+    try{
+
+        return JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+    }catch(e){
+
+        return [];
+
+    }
+
+}
+
+
+function saveData(key,data){
+
+    localStorage.setItem(
+        key,
+        JSON.stringify(data)
+    );
+
+}
+
+
+/* ================================================= */
+/* PANEL */
+/* ================================================= */
+
+function showPanel(name,button){
+
+    document
+    .querySelectorAll(".panel")
+    .forEach(panel=>{
+        panel.classList.remove("active");
+    });
+
+    document
+    .querySelectorAll(".tab")
+    .forEach(tab=>{
+        tab.classList.remove("active");
+    });
+
+    document
+    .getElementById(name+"Panel")
+    .classList.add("active");
+
+    button.classList.add("active");
+
+}
+
+
+/* ================================================= */
+/* SMART QUESTION PARSER */
+/* ================================================= */
+
+function parseQuestions(text){
+
+    text = text
+        .replace(/\r/g,"")
+        .trim();
+
+    if(!text){
+        return [];
+    }
+
+
+    /*
+    Detect question starts:
+
+    1.
+    1)
+    1:
+    Question 1
+    */
+
+    const blocks =
+        text.split(
+            /(?=(?:^|\n)\s*(?:Question\s*)?\d+\s*[\.\):\-])/gi
+        );
+
+
+    const questions = [];
+
+
+    blocks.forEach(block=>{
+
+        block = block.trim();
+
+        if(!block) return;
+
+
+        /*
+        Remove number from beginning
+        */
+
+        block =
+            block.replace(
+                /^(?:Question\s*)?\d+\s*[\.\):\-]\s*/i,
+                ""
+            );
+
+
+        /*
+        Extract A/B/C/D
+        */
+
+        const optionRegex =
+            /(?:^|\n)\s*([ABCD])\s*[\.\):\-]\s*(.+?)(?=\n\s*[ABCD]\s*[\.\):\-]|\n\s*(?:Answer|Correct\s*Answer)\s*[:=\-]|\n\s*(?:Explanation)\s*[:=\-]|$)/gis;
+
+
+        const options = {
+            A:"",
+            B:"",
+            C:"",
+            D:""
+        };
+
+
+        let match;
+
+
+        while(
+            (match =
+                optionRegex.exec(block)) !== null
+        ){
+
+            options[
+                match[1].toUpperCase()
+            ] =
+                match[2].trim();
+
+        }
+
+
+        /*
+        Extract answer
+        */
+
+        let answer = "";
+
+
+        const answerMatch =
+            block.match(
+                /(?:Answer|Correct\s*Answer|Correct\s*Option)\s*[:=\-]?\s*\(?([ABCD])\)?/i
+            );
+
+
+        if(answerMatch){
+
+            answer =
+                answerMatch[1].toUpperCase();
+
+        }
+
+
+        /*
+        Extract explanation
+        */
+
+        let explanation = "";
+
+
+        const explanationMatch =
+            block.match(
+                /Explanation\s*[:=\-]\s*([\s\S]*)/i
+            );
+
+
+        if(explanationMatch){
+
+            explanation =
+                explanationMatch[1].trim();
+
+        }
+
+
+        /*
+        Remove options, answer and explanation
+        to obtain question text
+        */
+
+        let questionText = block;
+
+
+        questionText =
+            questionText.replace(
+                /(?:^|\n)\s*[ABCD]\s*[\.\):\-]\s*[\s\S]*?(?=\n\s*[ABCD]\s*[\.\):\-]|\n\s*(?:Answer|Correct\s*Answer)\s*[:=\-]|\n\s*(?:Explanation)\s*[:=\-]|$)/gi,
+                ""
+            );
+
+
+        questionText =
+            questionText.replace(
+                /(?:Answer|Correct\s*Answer|Correct\s*Option)\s*[:=\-]?\s*\(?[ABCD]\)?/gi,
+                ""
+            );
+
+
+        questionText =
+            questionText.replace(
+                /Explanation\s*[:=\-][\s\S]*/gi,
+                ""
+            );
+
+
+        questionText =
+            questionText
+            .replace(/\n+/g," ")
+            .replace(/\s+/g," ")
+            .trim();
+
+
+        /*
+        Only add valid question
+        */
+
+        if(
+            questionText &&
+            (
+                options.A ||
+                options.B ||
+                options.C ||
+                options.D
+            )
+        ){
+
+            questions.push({
+
+                id:Date.now() +
+                   Math.random(),
+
+                question:questionText,
+
+                options:options,
+
+                answer:answer,
+
+                explanation:explanation,
+
+                subject:
+                    document.getElementById(
+                        "bulkSubject"
+                    ).value,
+
+                difficulty:
+                    document.getElementById(
+                        "bulkDifficulty"
+                    ).value,
+
+                date:
+                    new Date()
+                    .toLocaleDateString()
+
+            });
+
+        }
+
+    });
+
+
+    return questions;
+
+}
+
+
+/* ================================================= */
+/* PREVIEW */
+/* ================================================= */
+
+function previewQuestions(){
+
+    const text =
+        document.getElementById(
+            "bulkQuestionText"
+        ).value;
+
+
+    const questions =
+        parseQuestions(text);
+
+
+    const preview =
+        document.getElementById(
+            "questionPreview"
+        );
+
+
+    const list =
+        document.getElementById(
+            "previewList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    document.getElementById(
+        "previewCount"
+    ).textContent =
+        questions.length +
+        " questions detected";
+
+
+    if(!questions.length){
+
+        preview.style.display = "block";
+
+        list.innerHTML = `
+
+            <div class="preview-card">
+
+                <h4>
+                    ⚠ No questions detected
+                </h4>
+
+                <p style="
+                    font-size:11px;
+                    color:#64748b;
+                ">
+                    Check that your questions contain
+                    A, B, C, D options and are numbered.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    questions.forEach((q,index)=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className =
+            "preview-card";
+
+
+        card.innerHTML = `
+
+            <h4>
+                ${index+1}. ${escapeHTML(q.question)}
+            </h4>
+
+            <div class="preview-option">
+                A. ${escapeHTML(q.options.A)}
+            </div>
+
+            <div class="preview-option">
+                B. ${escapeHTML(q.options.B)}
+            </div>
+
+            <div class="preview-option">
+                C. ${escapeHTML(q.options.C)}
+            </div>
+
+            <div class="preview-option">
+                D. ${escapeHTML(q.options.D)}
+            </div>
+
+            <div class="preview-answer">
+                Answer: ${escapeHTML(q.answer || "Not detected")}
+            </div>
+
+            ${
+                q.explanation
+                ?
+                `
+                <div class="preview-explanation">
+                    Explanation:
+                    ${escapeHTML(q.explanation)}
+                </div>
+                `
+                :
+                ""
+            }
+
+        `;
+
+
+        list.appendChild(card);
+
+    });
+
+
+    preview.style.display = "block";
+
+}
+
+
+/* ================================================= */
+/* IMPORT ALL QUESTIONS */
+/* ================================================= */
+
+function importQuestions(){
+
+    const text =
+        document.getElementById(
+            "bulkQuestionText"
+        ).value;
+
+
+    const newQuestions =
+        parseQuestions(text);
+
+
+    if(!newQuestions.length){
+
+        alert(
+            "No questions detected. Please check your format."
+        );
+
+        return;
+
+    }
+
+
+    const oldQuestions =
+        getData(
+            "siinaaf_questions"
+        );
+
+
+    const allQuestions =
+        oldQuestions.concat(
+            newQuestions
+        );
+
+
+    saveData(
+        "siinaaf_questions",
+        allQuestions
+    );
+
+
+    document.getElementById(
+        "bulkQuestionText"
+    ).value = "";
+
+
+    document.getElementById(
+        "questionPreview"
+    ).style.display = "none";
+
+
+    showMessage(
+        "✓ " +
+        newQuestions.length +
+        " questions imported successfully."
+    );
+
+
+    refreshDashboard();
+
+}
+
+
+/* ================================================= */
+/* CLEAR IMPORTER */
+/* ================================================= */
+
+function clearImporter(){
+
+    document.getElementById(
+        "bulkQuestionText"
+    ).value = "";
+
+
+    document.getElementById(
+        "questionPreview"
+    ).style.display = "none";
+
+}
+
+
+/* ================================================= */
+/* NOTE */
+/* ================================================= */
+
+function addNote(){
+
+    const title =
+        document.getElementById(
+            "noteTitle"
+        ).value.trim();
+
+
+    const subject =
+        document.getElementById(
+            "noteSubject"
+        ).value;
+
+
+    const grade =
+        document.getElementById(
+            "noteGrade"
+        ).value;
+
+
+    const topic =
+        document.getElementById(
+            "noteTopic"
+        ).value.trim();
+
+
+    const content =
+        document.getElementById(
+            "noteContent"
+        ).value.trim();
+
+
+    if(!title || !content){
+
+        alert(
+            "Enter note title and content."
+        );
+
+        return;
+
+    }
+
+
+    const notes =
+        getData(
+            "siinaaf_notes"
+        );
+
+
+    notes.push({
+
+        id:Date.now(),
+
+        title:title,
+
+        subject:subject,
+
+        grade:grade,
+
+        topic:topic,
+
+        content:content,
+
+        date:
+            new Date()
+            .toLocaleDateString()
+
+    });
+
+
+    saveData(
+        "siinaaf_notes",
+        notes
+    );
+
+
+    document.getElementById(
+        "noteTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "noteTopic"
+    ).value = "";
+
+
+    document.getElementById(
+        "noteContent"
+    ).value = "";
+
+
+    showMessage(
+        "✓ Note saved."
+    );
+
+
+    refreshDashboard();
+
+}
+
+
+/* ================================================= */
+/* LIBRARY */
+/* ================================================= */
+
+function addLibrary(){
+
+    const title =
+        document.getElementById(
+            "libraryTitle"
+        ).value.trim();
+
+
+    const subject =
+        document.getElementById(
+            "librarySubject"
+        ).value;
+
+
+    const description =
+        document.getElementById(
+            "libraryDescription"
+        ).value.trim();
+
+
+    const url =
+        document.getElementById(
+            "libraryURL"
+        ).value.trim();
+
+
+    if(!title || !url){
+
+        alert(
+            "Enter title and resource URL."
+        );
+
+        return;
+
+    }
+
+
+    const library =
+        getData(
+            "siinaaf_library"
+        );
+
+
+    library.push({
+
+        id:Date.now(),
+
+        title:title,
+
+        subject:subject,
+
+        description:description,
+
+        url:url,
+
+        date:
+            new Date()
+            .toLocaleDateString()
+
+    });
+
+
+    saveData(
+        "siinaaf_library",
+        library
+    );
+
+
+    document.getElementById(
+        "libraryTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "libraryDescription"
+    ).value = "";
+
+
+    document.getElementById(
+        "libraryURL"
+    ).value = "";
+
+
+    showMessage(
+        "✓ Library resource added."
+    );
+
+
+    refreshDashboard();
+
+}
+
+
+/* ================================================= */
+/* GALLERY */
+/* ================================================= */
+
+function addGallery(){
+
+    const title =
+        document.getElementById(
+            "galleryTitle"
+        ).value.trim();
+
+
+    const category =
+        document.getElementById(
+            "galleryCategory"
+        ).value;
+
+
+    const url =
+        document.getElementById(
+            "galleryURL"
+        ).value.trim();
+
+
+    const description =
+        document.getElementById(
+            "galleryDescription"
+        ).value.trim();
+
+
+    if(!title || !url){
+
+        alert(
+            "Enter image title and URL."
+        );
+
+        return;
+
+    }
+
+
+    const gallery =
+        getData(
+            "siinaaf_gallery"
+        );
+
+
+    gallery.push({
+
+        id:Date.now(),
+
+        title:title,
+
+        category:category,
+
+        url:url,
+
+        description:description,
+
+        date:
+            new Date()
+            .toLocaleDateString()
+
+    });
+
+
+    saveData(
+        "siinaaf_gallery",
+        gallery
+    );
+
+
+    document.getElementById(
+        "galleryTitle"
+    ).value = "";
+
+
+    document.getElementById(
+        "galleryURL"
+    ).value = "";
+
+
+    document.getElementById(
+        "galleryDescription"
+    ).value = "";
+
+
+    showMessage(
+        "✓ Image added."
+    );
+
+
+    refreshDashboard();
+
+}
+
+
+/* ================================================= */
+/* DELETE */
+/* ================================================= */
+
+function deleteItem(key,id){
+
+    if(
+        !confirm(
+            "Delete this item?"
+        )
+    ){
+        return;
+    }
+
+
+    const data =
+        getData(key);
+
+
+    const updated =
+        data.filter(
+            item => item.id !== id
+        );
+
+
+    saveData(
+        key,
+        updated
+    );
+
+
+    showMessage(
+        "✓ Item deleted."
+    );
+
+
+    refreshDashboard();
+
+}
+
+
+/* ================================================= */
+/* RENDER QUESTIONS */
+/* ================================================= */
+
+function renderQuestions(){
+
+    const questions =
+        getData(
+            "siinaaf_questions"
+        );
+
+
+    const list =
+        document.getElementById(
+            "questionsList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    questions
+    .slice()
+    .reverse()
+    .forEach(q=>{
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "content-item";
+
+
+        item.innerHTML = `
+
+            <div class="content-info">
+
+                <h3>
+                    ${escapeHTML(q.question)}
+                </h3>
+
+                <p>
+                    A. ${escapeHTML(q.options.A)}
+                    <br>
+                    B. ${escapeHTML(q.options.B)}
+                    <br>
+                    C. ${escapeHTML(q.options.C)}
+                    <br>
+                    D. ${escapeHTML(q.options.D)}
+                </p>
+
+                <div class="content-meta">
+
+                    ${escapeHTML(q.subject)}
+                    •
+                    ${escapeHTML(q.difficulty)}
+                    •
+                    Answer: ${escapeHTML(q.answer)}
+
+                </div>
+
+            </div>
+
+            <button
+                class="danger-btn"
+                onclick="deleteItem(
+                    'siinaaf_questions',
+                    ${q.id}
+                )"
+            >
+                Delete
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* ================================================= */
+/* RENDER NOTES */
+/* ================================================= */
+
+function renderNotes(){
+
+    const notes =
+        getData(
+            "siinaaf_notes"
+        );
+
+
+    const list =
+        document.getElementById(
+            "notesList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    notes
+    .slice()
+    .reverse()
+    .forEach(note=>{
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "content-item";
+
+
+        item.innerHTML = `
+
+            <div class="content-info">
+
+                <h3>
+                    ${escapeHTML(note.title)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(
+                        note.content
+                    ).substring(0,250)}
+                    ...
+                </p>
+
+                <div class="content-meta">
+
+                    ${escapeHTML(note.subject)}
+                    •
+                    ${escapeHTML(note.grade)}
+                    •
+                    ${escapeHTML(note.topic)}
+
+                </div>
+
+            </div>
+
+            <button
+                class="danger-btn"
+                onclick="deleteItem(
+                    'siinaaf_notes',
+                    ${note.id}
+                )"
+            >
+                Delete
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* ================================================= */
+/* RENDER LIBRARY */
+/* ================================================= */
+
+function renderLibrary(){
+
+    const library =
+        getData(
+            "siinaaf_library"
+        );
+
+
+    const list =
+        document.getElementById(
+            "libraryList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    library
+    .slice()
+    .reverse()
+    .forEach(book=>{
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "content-item";
+
+
+        item.innerHTML = `
+
+            <div class="content-info">
+
+                <h3>
+                    📚 ${escapeHTML(book.title)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(book.description)}
+                </p>
+
+                <div class="content-meta">
+
+                    ${escapeHTML(book.subject)}
+
+                </div>
+
+            </div>
+
+            <button
+                class="danger-btn"
+                onclick="deleteItem(
+                    'siinaaf_library',
+                    ${book.id}
+                )"
+            >
+                Delete
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* ================================================= */
+/* RENDER GALLERY */
+/* ================================================= */
+
+function renderGallery(){
+
+    const gallery =
+        getData(
+            "siinaaf_gallery"
+        );
+
+
+    const list =
+        document.getElementById(
+            "galleryList"
+        );
+
+
+    list.innerHTML = "";
+
+
+    gallery
+    .slice()
+    .reverse()
+    .forEach(image=>{
+
+        const item =
+            document.createElement("div");
+
+
+        item.className =
+            "content-item";
+
+
+        item.innerHTML = `
+
+            <div class="content-info">
+
+                <h3>
+                    🖼️ ${escapeHTML(image.title)}
+                </h3>
+
+                <p>
+                    ${escapeHTML(image.description)}
+                </p>
+
+                <div class="content-meta">
+
+                    ${escapeHTML(image.category)}
+
+                </div>
+
+            </div>
+
+            <button
+                class="danger-btn"
+                onclick="deleteItem(
+                    'siinaaf_gallery',
+                    ${image.id}
+                )"
+            >
+                Delete
+            </button>
+
+        `;
+
+
+        list.appendChild(item);
+
+    });
+
+}
+
+
+/* ================================================= */
+/* REFRESH */
+/* ================================================= */
+
+function refreshDashboard(){
+
+    const notes =
+        getData("siinaaf_notes");
+
+    const questions =
+        getData("siinaaf_questions");
+
+    const library =
+        getData("siinaaf_library");
+
+    const gallery =
+        getData("siinaaf_gallery");
+
+
+    document.getElementById(
+        "noteCount"
+    ).textContent =
+        notes.length;
+
+
+    document.getElementById(
+        "questionCount"
+    ).textContent =
+        questions.length;
+
+
+    document.getElementById(
+        "libraryCount"
+    ).textContent =
+        library.length;
+
+
+    document.getElementById(
+        "galleryCount"
+    ).textContent =
+        gallery.length;
+
+
+    renderQuestions();
+    renderNotes();
+    renderLibrary();
+    renderGallery();
+
+}
+
+
+/* ================================================= */
+/* MESSAGE */
+/* ================================================= */
+
+function showMessage(text){
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.textContent = text;
+
+    box.style.display = "block";
+
+
+    setTimeout(()=>{
+        box.style.display = "none";
+    },2500);
+
+}
+
+
+/* ================================================= */
+/* SECURITY / HTML ESCAPE */
+/* ================================================= */
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        String(value || "");
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Questions | Siinaaf School Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --bg:#f8fafc;
+    --white:#fff;
+    --border:#e2e8f0;
+    --green:#16a34a;
+    --red:#dc2626;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:74px;
+    padding:0 6%;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+
+.brand h2{
+    font-size:17px;
+}
+
+.brand span{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#475569;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--primary);
+}
+
+.developer{
+    color:white!important;
+    background:#0f172a;
+    padding:10px 15px;
+    border-radius:10px;
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    padding:65px 6% 55px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(124,58,237,.12),transparent 30%),
+        radial-gradient(circle at 5% 80%,rgba(37,99,235,.10),transparent 30%);
+}
+
+.hero-inner{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-size:11px;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,58px);
+    letter-spacing:-2px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* CONTROLS */
+
+.controls{
+    max-width:1050px;
+    margin:-25px auto 0;
+    padding:0 6%;
+    position:relative;
+    z-index:5;
+}
+
+.controls-box{
+    background:white;
+    border:1px solid var(--border);
+    box-shadow:0 15px 40px rgba(15,23,42,.08);
+    border-radius:18px;
+    padding:17px;
+    display:grid;
+    grid-template-columns:1fr 190px;
+    gap:12px;
+}
+
+.search{
+    position:relative;
+}
+
+.search span{
+    position:absolute;
+    left:16px;
+    top:15px;
+}
+
+.search input,
+.filter select{
+    width:100%;
+    height:48px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    outline:none;
+    padding:0 15px;
+    font-size:13px;
+    background:white;
+}
+
+.search input{
+    padding-left:45px;
+}
+
+.search input:focus,
+.filter select:focus{
+    border-color:var(--primary);
+}
+
+/* MAIN */
+
+.main{
+    max-width:1000px;
+    margin:auto;
+    padding:55px 6% 90px;
+}
+
+.exam-bar{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:18px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.exam-info{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.exam-icon{
+    width:45px;
+    height:45px;
+    border-radius:13px;
+    background:#eff6ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:21px;
+}
+
+.exam-info h3{
+    font-size:14px;
+}
+
+.exam-info p{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.timer{
+    font-weight:900;
+    color:var(--primary);
+    font-size:16px;
+}
+
+/* QUESTION CARD */
+
+.question-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    margin-bottom:20px;
+}
+
+.question-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.question-number{
+    color:var(--primary);
+    background:#eff6ff;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+.question-subject{
+    color:#6d28d9;
+    background:#f5f3ff;
+    padding:7px 10px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.question-text{
+    font-size:17px;
+    line-height:1.65;
+    margin-bottom:20px;
+}
+
+.options{
+    display:grid;
+    gap:10px;
+}
+
+.option{
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+    cursor:pointer;
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#93c5fd;
+    background:#f8fbff;
+}
+
+.option.selected{
+    border-color:var(--primary);
+    background:#eff6ff;
+}
+
+.option-letter{
+    min-width:30px;
+    height:30px;
+    border-radius:8px;
+    background:#f1f5f9;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.option.selected .option-letter{
+    background:var(--primary);
+    color:white;
+}
+
+.option-text{
+    font-size:13px;
+    line-height:1.5;
+    padding-top:6px;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+    border:1px solid #dbeafe;
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.result.show{
+    display:block;
+}
+
+.result-circle{
+    width:100px;
+    height:100px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:white;
+    border:8px solid #dbeafe;
+}
+
+.result-circle strong{
+    font-size:23px;
+    color:var(--primary);
+}
+
+.result h2{
+    margin-bottom:8px;
+}
+
+.result p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.submit-area{
+    text-align:center;
+    margin-top:30px;
+}
+
+.submit-btn{
+    border:none;
+    padding:14px 28px;
+    border-radius:12px;
+    color:white;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+/* FEEDBACK */
+
+.feedback{
+    display:none;
+    margin-top:15px;
+    padding:13px;
+    border-radius:10px;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.feedback.correct{
+    display:block;
+    background:#f0fdf4;
+    color:#166534;
+    border:1px solid #bbf7d0;
+}
+
+.feedback.wrong{
+    display:block;
+    background:#fef2f2;
+    color:#991b1b;
+    border:1px solid #fecaca;
+}
+
+/* EMPTY */
+
+.empty{
+    text-align:center;
+    background:white;
+    border:1px dashed #cbd5e1;
+    border-radius:20px;
+    padding:70px 20px;
+}
+
+.empty-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.empty h3{
+    margin-bottom:8px;
+}
+
+.empty p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0b1220;
+    color:white;
+    padding:45px 6% 25px;
+}
+
+.footer-content{
+    max-width:1000px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.footer-content p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.footer-bottom{
+    max-width:1000px;
+    margin:30px auto 0;
+    padding-top:18px;
+    border-top:1px solid #1e293b;
+    color:#64748b;
+    font-size:10px;
+    text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:74px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:18px 6%;
+        flex-direction:column;
+        align-items:stretch;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding:55px 5% 50px;
+    }
+
+    .controls{
+        padding:0 5%;
+    }
+
+    .controls-box{
+        grid-template-columns:1fr;
+    }
+
+    .main{
+        padding:45px 5% 70px;
+    }
+
+    .exam-bar{
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    .timer{
+        font-size:13px;
+    }
+
+    .question-card{
+        padding:20px;
+    }
+
+    .question-text{
+        font-size:15px;
+    }
+
+    .footer-content{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <div class="logo">S</div>
+
+        <div>
+            <h2>Siinaaf School Hub</h2>
+            <span>Smart Learning Platform</span>
+        </div>
+
+    </a>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="notes.html">
+            Notes
+        </a>
+
+        <a href="questions.html" class="active">
+            Questions
+        </a>
+
+        <a href="library.html">
+            Library
+        </a>
+
+        <a href="gallery.html">
+            Gallery
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="developer.html" class="developer">
+            Developer
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="badge">
+            🎯 PRACTICE CENTER
+        </div>
+
+        <h1>
+            Test Your
+            <span>Knowledge.</span>
+        </h1>
+
+        <p>
+            Practice with questions added from the
+            Developer Dashboard and check your
+            performance instantly.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTROLS -->
+
+<div class="controls">
+
+    <div class="controls-box">
+
+        <div class="search">
+
+            <span>🔍</span>
+
+            <input
+                id="searchInput"
+                type="text"
+                placeholder="Search questions..."
+                oninput="renderQuestions()"
+            >
+
+        </div>
+
+
+        <div class="filter">
+
+            <select
+                id="subjectFilter"
+                onchange="renderQuestions()"
+            >
+
+                <option value="all">
+                    All Subjects
+                </option>
+
+                <option value="Mathematics">
+                    Mathematics
+                </option>
+
+                <option value="Physics">
+                    Physics
+                </option>
+
+                <option value="Chemistry">
+                    Chemistry
+                </option>
+
+                <option value="Biology">
+                    Biology
+                </option>
+
+                <option value="English">
+                    English
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <div class="exam-bar">
+
+        <div class="exam-info">
+
+            <div class="exam-icon">
+                📝
+            </div>
+
+            <div>
+
+                <h3>
+                    Practice Session
+                </h3>
+
+                <p id="questionInfo">
+                    Loading questions...
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="timer" id="timer">
+            00:00
+        </div>
+
+    </div>
+
+
+    <!-- RESULT -->
+
+    <div class="result" id="result">
+
+        <div class="result-circle">
+
+            <strong id="score">
+                0%
+            </strong>
+
+        </div>
+
+        <h2 id="resultTitle">
+            Practice Complete
+        </h2>
+
+        <p id="resultText">
+            Your result will appear here.
+        </p>
+
+    </div>
+
+
+    <!-- QUESTIONS -->
+
+    <div id="questionsContainer"></div>
+
+
+    <div
+        class="empty"
+        id="emptyState"
+        style="display:none;"
+    >
+
+        <div class="empty-icon">
+            📝
+        </div>
+
+        <h3>
+            No Questions Found
+        </h3>
+
+        <p>
+            Add questions from the Developer Dashboard
+            or change your search/filter.
+        </p>
+
+    </div>
+
+
+    <div
+        class="submit-area"
+        id="submitArea"
+        style="display:none;"
+    >
+
+        <button
+            class="submit-btn"
+            onclick="submitQuiz()"
+        >
+            🎯 Submit Answers
+        </button>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <strong>
+                Siinaaf School Hub
+            </strong>
+
+            <p>
+                Learn • Practice • Succeed
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                Challenge yourself and improve every day.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 Siinaaf School Hub. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* MENU */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+
+/* DATA */
+
+let currentQuestions = [];
+
+let selectedAnswers = {};
+
+let submitted = false;
+
+let startTime = Date.now();
+
+
+/* GET QUESTIONS */
+
+function getQuestions(){
+
+    return JSON.parse(
+        localStorage.getItem("siinaaf_questions") || "[]"
+    );
+
+}
+
+
+/* RENDER */
+
+function renderQuestions(){
+
+    const container =
+        document.getElementById("questionsContainer");
+
+    const empty =
+        document.getElementById("emptyState");
+
+    const submitArea =
+        document.getElementById("submitArea");
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const subject =
+        document
+        .getElementById("subjectFilter")
+        .value;
+
+
+    let questions = getQuestions();
+
+
+    questions = questions.filter(q=>{
+
+        const text =
+            String(q.question || "")
+            .toLowerCase();
+
+        const matchesSearch =
+            !search ||
+            text.includes(search) ||
+            String(q.subject || "")
+            .toLowerCase()
+            .includes(search);
+
+        const matchesSubject =
+            subject === "all" ||
+            q.subject === subject;
+
+        return matchesSearch && matchesSubject;
+
+    });
+
+
+    currentQuestions = questions;
+
+
+    document.getElementById("questionInfo")
+        .textContent =
+        questions.length +
+        " question" +
+        (questions.length === 1 ? "" : "s") +
+        " available";
+
+
+    container.innerHTML = "";
+
+    selectedAnswers = {};
+
+    submitted = false;
+
+
+    document.getElementById("result")
+        .classList.remove("show");
+
+
+    if(questions.length === 0){
+
+        empty.style.display = "block";
+        submitArea.style.display = "none";
+
+        return;
+
+    }
+
+
+    empty.style.display = "none";
+    submitArea.style.display = "block";
+
+
+    questions.forEach((q,index)=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className = "question-card";
+
+        card.dataset.id = q.id;
+
+
+        const options = [
+
+            ["A",q.A],
+            ["B",q.B],
+            ["C",q.C],
+            ["D",q.D]
+
+        ];
+
+
+        card.innerHTML = `
+
+            <div class="question-header">
+
+                <div class="question-number">
+                    Question ${index + 1}
+                </div>
+
+                <div class="question-subject">
+                    ${escapeHTML(q.subject)}
+                </div>
+
+            </div>
+
+
+            <div class="question-text">
+                ${escapeHTML(q.question)}
+            </div>
+
+
+            <div class="options">
+
+                ${options.map(option=>`
+
+                    <div
+                        class="option"
+                        data-question="${q.id}"
+                        data-answer="${option[0]}"
+                        onclick="selectAnswer(${q.id},'${option[0]}',this)"
+                    >
+
+                        <div class="option-letter">
+                            ${option[0]}
+                        </div>
+
+                        <div class="option-text">
+                            ${escapeHTML(option[1] || "")}
+                        </div>
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+
+            <div
+                class="feedback"
+                id="feedback-${q.id}"
+            ></div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* SELECT */
+
+function selectAnswer(id,answer,element){
+
+    if(submitted) return;
+
+
+    selectedAnswers[id] = answer;
+
+
+    const card =
+        element.closest(".question-card");
+
+
+    card
+    .querySelectorAll(".option")
+    .forEach(option=>{
+        option.classList.remove("selected");
+    });
+
+
+    element.classList.add("selected");
+
+}
+
+
+/* SUBMIT */
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+
+    if(currentQuestions.length === 0){
+
+        return;
+
+    }
+
+
+    let unanswered = 0;
+
+
+    currentQuestions.forEach(q=>{
+
+        if(!selectedAnswers[q.id]){
+
+            unanswered++;
+
+        }
+
+    });
+
+
+    if(unanswered > 0){
+
+        const proceed =
+            confirm(
+                unanswered +
+                " question(s) are unanswered. Submit anyway?"
+            );
+
+        if(!proceed) return;
+
+    }
+
+
+    submitted = true;
+
+
+    let correct = 0;
+
+
+    currentQuestions.forEach(q=>{
+
+        const selected =
+            selectedAnswers[q.id];
+
+        const feedback =
+            document.getElementById(
+                "feedback-" + q.id
+            );
+
+
+        const card =
+            document.querySelector(
+                `.question-card[data-id="${q.id}"]`
+            );
+
+
+        const options =
+            card.querySelectorAll(".option");
+
+
+        options.forEach(option=>{
+
+            const answer =
+                option.dataset.answer;
+
+
+            if(answer === q.answer){
+
+                option.style.borderColor =
+                    "#86efac";
+
+                option.style.background =
+                    "#f0fdf4";
+
+            }
+
+
+            if(
+                answer === selected &&
+                selected !== q.answer
+            ){
+
+                option.style.borderColor =
+                    "#fca5a5";
+
+                option.style.background =
+                    "#fef2f2";
+
+            }
+
+        });
+
+
+        if(selected === q.answer){
+
+            correct++;
+
+
+            feedback.className =
+                "feedback correct";
+
+            feedback.innerHTML =
+                "✓ Correct answer!";
+
+        }else{
+
+            feedback.className =
+                "feedback wrong";
+
+            feedback.innerHTML =
+                "✗ Incorrect. Correct answer: <strong>" +
+                escapeHTML(q.answer) +
+                "</strong>";
+
+        }
+
+    });
+
+
+    const total =
+        currentQuestions.length;
+
+    const percentage =
+        Math.round((correct / total) * 100);
+
+
+    document.getElementById("score")
+        .textContent = percentage + "%";
+
+
+    document.getElementById("resultTitle")
+        .textContent =
+        percentage >= 80
+        ? "Excellent Performance! 🎉"
+        : percentage >= 50
+        ? "Good Job! Keep Practicing 💪"
+        : "Keep Working! 📚";
+
+
+    document.getElementById("resultText")
+        .textContent =
+        "You answered " +
+        correct +
+        " out of " +
+        total +
+        " questions correctly.";
+
+
+    document.getElementById("result")
+        .classList.add("show");
+
+
+    document.getElementById("submitArea")
+        .style.display = "none";
+
+
+    saveResult(correct,total,percentage);
+
+}
+
+
+/* SAVE RESULT */
+
+function saveResult(correct,total,percentage){
+
+    const results =
+        JSON.parse(
+            localStorage.getItem("siinaaf_results") || "[]"
+        );
+
+
+    results.push({
+
+        id:Date.now(),
+
+        correct:correct,
+
+        total:total,
+
+        percentage:percentage,
+
+        date:new Date().toLocaleDateString()
+
+    });
+
+
+    localStorage.setItem(
+        "siinaaf_results",
+        JSON.stringify(results)
+    );
+
+}
+
+
+/* TIMER */
+
+function updateTimer(){
+
+    if(submitted) return;
+
+
+    const seconds =
+        Math.floor(
+            (Date.now() - startTime) / 1000
+        );
+
+
+    const minutes =
+        Math.floor(seconds / 60);
+
+    const remaining =
+        seconds % 60;
+
+
+    document.getElementById("timer")
+        .textContent =
+        String(minutes).padStart(2,"0") +
+        ":" +
+        String(remaining).padStart(2,"0");
+
+}
+
+
+setInterval(updateTimer,1000);
+
+
+/* ESCAPE */
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        String(value || "");
+
+    return div.innerHTML;
+
+}
+
+
+/* INITIAL */
+
+renderQuestions();
+
+</script>
+
+</body>
+</html>

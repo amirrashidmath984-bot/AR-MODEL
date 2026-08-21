@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notes | Siinaaf School Hub</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --bg:#f8fafc;
+    --white:#fff;
+    --border:#e2e8f0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:74px;
+    padding:0 6%;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+
+.brand h2{
+    font-size:17px;
+}
+
+.brand span{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:24px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#475569;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--primary);
+}
+
+.developer{
+    color:white!important;
+    background:#0f172a;
+    padding:10px 15px;
+    border-radius:10px;
+}
+
+.menu{
+    display:none;
+    font-size:25px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    padding:70px 6% 55px;
+    background:
+        radial-gradient(circle at 90% 20%,rgba(124,58,237,.12),transparent 30%),
+        radial-gradient(circle at 5% 80%,rgba(37,99,235,.10),transparent 30%);
+}
+
+.hero-inner{
+    max-width:850px;
+    margin:auto;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-size:11px;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,58px);
+    letter-spacing:-2px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    color:var(--muted);
+    line-height:1.7;
+    font-size:15px;
+}
+
+/* SEARCH AREA */
+
+.controls{
+    max-width:1050px;
+    margin:-25px auto 0;
+    padding:0 6%;
+    position:relative;
+    z-index:5;
+}
+
+.controls-box{
+    background:white;
+    border:1px solid var(--border);
+    box-shadow:0 15px 40px rgba(15,23,42,.08);
+    border-radius:18px;
+    padding:17px;
+    display:grid;
+    grid-template-columns:1fr 190px;
+    gap:12px;
+}
+
+.search{
+    position:relative;
+}
+
+.search span{
+    position:absolute;
+    left:16px;
+    top:15px;
+}
+
+.search input,
+.filter select{
+    width:100%;
+    height:48px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    outline:none;
+    padding:0 15px;
+    font-size:13px;
+    background:white;
+}
+
+.search input{
+    padding-left:45px;
+}
+
+.search input:focus,
+.filter select:focus{
+    border-color:var(--primary);
+}
+
+/* MAIN */
+
+.main{
+    max-width:1200px;
+    margin:auto;
+    padding:60px 6% 90px;
+}
+
+.section-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    margin-bottom:25px;
+}
+
+.section-header h2{
+    font-size:25px;
+}
+
+.section-header p{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:6px;
+}
+
+.note-count{
+    padding:8px 12px;
+    background:#eff6ff;
+    color:var(--primary);
+    border-radius:20px;
+    font-size:11px;
+    font-weight:bold;
+}
+
+/* NOTES GRID */
+
+.notes-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.note-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:22px;
+    transition:.25s;
+}
+
+.note-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(15,23,42,.08);
+}
+
+.note-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:17px;
+}
+
+.note-icon{
+    width:48px;
+    height:48px;
+    border-radius:14px;
+    background:#eff6ff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:23px;
+}
+
+.subject{
+    padding:6px 9px;
+    border-radius:20px;
+    background:#f5f3ff;
+    color:#6d28d9;
+    font-size:10px;
+    font-weight:bold;
+}
+
+.note-card h3{
+    font-size:17px;
+    line-height:1.4;
+    margin-bottom:8px;
+}
+
+.topic{
+    color:var(--primary);
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.note-preview{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+}
+
+.note-footer{
+    border-top:1px solid #eef2f7;
+    margin-top:18px;
+    padding-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.note-date{
+    color:#94a3b8;
+    font-size:10px;
+}
+
+.read-btn{
+    border:none;
+    background:#eff6ff;
+    color:var(--primary);
+    padding:8px 12px;
+    border-radius:9px;
+    font-size:11px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* EMPTY */
+
+.empty{
+    display:none;
+    text-align:center;
+    background:white;
+    border:1px dashed #cbd5e1;
+    border-radius:20px;
+    padding:65px 20px;
+}
+
+.empty-icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.empty h3{
+    margin-bottom:8px;
+}
+
+.empty p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+/* MODAL */
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    backdrop-filter:blur(5px);
+    z-index:999;
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    width:100%;
+    max-width:750px;
+    max-height:90vh;
+    overflow:auto;
+    background:white;
+    border-radius:22px;
+    padding:30px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    right:20px;
+    top:18px;
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:#f1f5f9;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.modal-subject{
+    display:inline-block;
+    margin-bottom:12px;
+    padding:7px 10px;
+    border-radius:20px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-size:10px;
+    font-weight:bold;
+}
+
+.modal-box h2{
+    font-size:28px;
+    padding-right:40px;
+    margin-bottom:8px;
+}
+
+.modal-topic{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:22px;
+}
+
+.modal-content{
+    color:#475569;
+    line-height:1.9;
+    font-size:14px;
+    white-space:pre-wrap;
+}
+
+.modal-date{
+    color:#94a3b8;
+    font-size:11px;
+    margin-top:25px;
+    padding-top:15px;
+    border-top:1px solid var(--border);
+}
+
+/* FOOTER */
+
+footer{
+    background:#0b1220;
+    color:white;
+    padding:45px 6% 25px;
+}
+
+.footer-content{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.footer-content p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.footer-bottom{
+    max-width:1200px;
+    margin:30px auto 0;
+    padding-top:18px;
+    border-top:1px solid #1e293b;
+    color:#64748b;
+    font-size:10px;
+    text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+    .notes-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:74px;
+        left:0;
+        width:100%;
+        background:white;
+        padding:18px 6%;
+        flex-direction:column;
+        align-items:stretch;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding:55px 5% 50px;
+    }
+
+    .controls{
+        padding:0 5%;
+    }
+
+    .controls-box{
+        grid-template-columns:1fr;
+    }
+
+    .main{
+        padding:50px 5% 70px;
+    }
+
+    .notes-grid{
+        grid-template-columns:1fr;
+    }
+
+    .section-header{
+        align-items:start;
+        gap:15px;
+    }
+
+    .section-header h2{
+        font-size:21px;
+    }
+
+    .footer-content{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <div class="logo">S</div>
+
+        <div>
+            <h2>Siinaaf School Hub</h2>
+            <span>Smart Learning Platform</span>
+        </div>
+
+    </a>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+
+        <a href="notes.html" class="active">
+            Notes
+        </a>
+
+        <a href="questions.html">
+            Questions
+        </a>
+
+        <a href="library.html">
+            Library
+        </a>
+
+        <a href="gallery.html">
+            Gallery
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="developer.html" class="developer">
+            Developer
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="badge">
+            📚 LEARNING MATERIALS
+        </div>
+
+        <h1>
+            Study with
+            <span>Better Notes.</span>
+        </h1>
+
+        <p>
+            Explore organized study notes, topic summaries
+            and important concepts from Siinaaf School Hub.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+
+<div class="controls">
+
+    <div class="controls-box">
+
+        <div class="search">
+
+            <span>🔍</span>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search notes, topics or subjects..."
+                oninput="renderNotes()"
+            >
+
+        </div>
+
+
+        <div class="filter">
+
+            <select
+                id="subjectFilter"
+                onchange="renderNotes()"
+            >
+
+                <option value="all">
+                    All Subjects
+                </option>
+
+                <option value="Mathematics">
+                    Mathematics
+                </option>
+
+                <option value="Physics">
+                    Physics
+                </option>
+
+                <option value="Chemistry">
+                    Chemistry
+                </option>
+
+                <option value="Biology">
+                    Biology
+                </option>
+
+                <option value="English">
+                    English
+                </option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- NOTES -->
+
+<main class="main">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>
+                Latest Notes
+            </h2>
+
+            <p>
+                Select a note to read the complete material.
+            </p>
+
+        </div>
+
+        <div class="note-count">
+            <span id="noteCount">0</span> Notes
+        </div>
+
+    </div>
+
+
+    <div
+        class="notes-grid"
+        id="notesGrid"
+    ></div>
+
+
+    <div
+        class="empty"
+        id="emptyState"
+    >
+
+        <div class="empty-icon">
+            📚
+        </div>
+
+        <h3>
+            No Notes Found
+        </h3>
+
+        <p>
+            Try another search or subject.
+        </p>
+
+    </div>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div
+    class="modal"
+    id="noteModal"
+    onclick="closeOutside(event)"
+>
+
+    <div class="modal-box">
+
+        <button
+            class="close"
+            onclick="closeModal()"
+        >
+            ×
+        </button>
+
+        <div
+            class="modal-subject"
+            id="modalSubject"
+        ></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <div
+            class="modal-topic"
+            id="modalTopic"
+        ></div>
+
+        <div
+            class="modal-content"
+            id="modalContent"
+        ></div>
+
+        <div
+            class="modal-date"
+            id="modalDate"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <strong>
+                Siinaaf School Hub
+            </strong>
+
+            <p>
+                Learn • Practice • Succeed
+            </p>
+
+        </div>
+
+        <div>
+
+            <p>
+                Organized learning for better preparation.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 Siinaaf School Hub. All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+/* MENU */
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+
+/* GET NOTES */
+
+function getNotes(){
+
+    return JSON.parse(
+        localStorage.getItem("siinaaf_notes") || "[]"
+    );
+
+}
+
+
+/* RENDER NOTES */
+
+function renderNotes(){
+
+    const grid =
+        document.getElementById("notesGrid");
+
+    const empty =
+        document.getElementById("emptyState");
+
+    const search =
+        document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase()
+        .trim();
+
+    const subject =
+        document
+        .getElementById("subjectFilter")
+        .value;
+
+    let notes = getNotes();
+
+
+    notes = notes.filter(note=>{
+
+        const matchesSearch =
+            !search ||
+
+            note.title
+            .toLowerCase()
+            .includes(search)
+
+            ||
+
+            (note.topic || "")
+            .toLowerCase()
+            .includes(search)
+
+            ||
+
+            note.subject
+            .toLowerCase()
+            .includes(search)
+
+            ||
+
+            note.content
+            .toLowerCase()
+            .includes(search);
+
+
+        const matchesSubject =
+            subject === "all" ||
+            note.subject === subject;
+
+
+        return matchesSearch && matchesSubject;
+
+    });
+
+
+    document.getElementById("noteCount")
+        .textContent = notes.length;
+
+
+    grid.innerHTML = "";
+
+
+    if(notes.length === 0){
+
+        empty.style.display = "block";
+
+        return;
+
+    }
+
+
+    empty.style.display = "none";
+
+
+    notes.reverse().forEach(note=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className = "note-card";
+
+
+        card.innerHTML = `
+
+            <div class="note-top">
+
+                <div class="note-icon">
+                    📚
+                </div>
+
+                <div class="subject">
+                    ${escapeHTML(note.subject)}
+                </div>
+
+            </div>
+
+
+            <h3>
+                ${escapeHTML(note.title)}
+            </h3>
+
+
+            <div class="topic">
+                ${escapeHTML(note.topic || "General Topic")}
+            </div>
+
+
+            <div class="note-preview">
+                ${escapeHTML(note.content)}
+            </div>
+
+
+            <div class="note-footer">
+
+                <span class="note-date">
+                    ${escapeHTML(note.date || "")}
+                </span>
+
+                <button
+                    class="read-btn"
+                    onclick="openNote(${note.id})"
+                >
+                    Read Note →
+                </button>
+
+            </div>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* OPEN NOTE */
+
+function openNote(id){
+
+    const notes = getNotes();
+
+    const note =
+        notes.find(item => item.id === id);
+
+    if(!note) return;
+
+
+    document.getElementById("modalSubject")
+        .textContent = note.subject;
+
+    document.getElementById("modalTitle")
+        .textContent = note.title;
+
+    document.getElementById("modalTopic")
+        .textContent =
+        note.topic || "General Topic";
+
+    document.getElementById("modalContent")
+        .textContent = note.content;
+
+    document.getElementById("modalDate")
+        .textContent =
+        "Added: " + (note.date || "Unknown");
+
+
+    document
+    .getElementById("noteModal")
+    .classList.add("show");
+
+}
+
+
+/* CLOSE */
+
+function closeModal(){
+
+    document
+    .getElementById("noteModal")
+    .classList.remove("show");
+
+}
+
+
+function closeOutside(event){
+
+    if(event.target.id === "noteModal"){
+
+        closeModal();
+
+    }
+
+}
+
+
+/* SECURITY / HTML */
+
+function escapeHTML(value){
+
+    const div =
+        document.createElement("div");
+
+    div.textContent =
+        String(value || "");
+
+    return div.innerHTML;
+
+}
+
+
+/* INITIALIZE */
+
+renderNotes();
+
+</script>
+
+</body>
+</html>

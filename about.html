@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About | Siinaaf School Hub</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --bg:#f8fafc;
+    --white:#fff;
+    --border:#e2e8f0;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+}
+
+/* NAVBAR */
+
+.navbar{
+    height:74px;
+    padding:0 6%;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    text-decoration:none;
+    color:var(--dark);
+}
+
+.logo{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+.brand h2{
+    font-size:17px;
+}
+
+.brand span{
+    display:block;
+    color:var(--muted);
+    font-size:10px;
+    margin-top:3px;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:23px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#475569;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:var(--primary);
+}
+
+.developer{
+    color:white!important;
+    background:#0f172a;
+    padding:10px 15px;
+    border-radius:10px;
+}
+
+.menu{
+    display:none;
+    font-size:26px;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    padding:80px 6% 75px;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(124,58,237,.14),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(37,99,235,.10),
+            transparent 30%
+        );
+}
+
+.hero-inner{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-size:11px;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-size:clamp(38px,6vw,60px);
+    letter-spacing:-2px;
+    margin-bottom:18px;
+}
+
+.hero h1 span{
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* MAIN */
+
+.main{
+    max-width:1150px;
+    margin:auto;
+    padding:70px 6% 90px;
+}
+
+/* ABOUT CARD */
+
+.about-card{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:24px;
+    padding:40px;
+
+    box-shadow:
+        0 15px 40px rgba(15,23,42,.06);
+
+    margin-bottom:30px;
+}
+
+.about-card h2{
+    font-size:25px;
+    margin-bottom:15px;
+}
+
+.about-card p{
+    color:var(--text);
+    font-size:14px;
+    line-height:1.9;
+    margin-bottom:12px;
+}
+
+/* FEATURES */
+
+.features-title{
+    text-align:center;
+    margin:55px 0 25px;
+}
+
+.features-title h2{
+    font-size:27px;
+}
+
+.features-title p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:25px;
+    transition:.25s;
+}
+
+.feature:hover{
+    transform:translateY(-5px);
+    box-shadow:
+        0 15px 35px rgba(15,23,42,.08);
+}
+
+.feature-icon{
+    width:50px;
+    height:50px;
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#eff6ff;
+
+    font-size:23px;
+
+    margin-bottom:17px;
+}
+
+.feature h3{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.feature p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.7;
+}
+
+/* VISION */
+
+.vision{
+    margin-top:30px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.vision-card{
+    padding:30px;
+
+    border-radius:20px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #172554,
+            #312e81
+        );
+}
+
+.vision-card:nth-child(2){
+    background:
+        linear-gradient(
+            135deg,
+            #1e293b,
+            #0f172a
+        );
+}
+
+.vision-card h3{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.vision-card p{
+    color:#cbd5e1;
+    font-size:13px;
+    line-height:1.8;
+}
+
+/* DEVELOPER */
+
+.developer-section{
+    margin-top:30px;
+
+    background:white;
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    gap:25px;
+}
+
+.dev-info h2{
+    font-size:23px;
+    margin-bottom:8px;
+}
+
+.dev-info p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+.dev-badge{
+    min-width:130px;
+
+    padding:15px;
+
+    border-radius:16px;
+
+    background:#0f172a;
+
+    color:white;
+
+    text-align:center;
+
+    font-size:12px;
+
+    font-weight:bold;
+}
+
+/* FOOTER */
+
+footer{
+    background:#0b1220;
+    color:white;
+    padding:45px 6% 25px;
+}
+
+.footer-content{
+    max-width:1150px;
+    margin:auto;
+
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+}
+
+.footer-content p{
+    color:#94a3b8;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.footer-bottom{
+    max-width:1150px;
+    margin:30px auto 0;
+    padding-top:18px;
+
+    border-top:1px solid #1e293b;
+
+    color:#64748b;
+
+    font-size:10px;
+
+    text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+
+        position:absolute;
+        top:74px;
+        left:0;
+
+        width:100%;
+
+        background:white;
+
+        padding:18px 6%;
+
+        flex-direction:column;
+        align-items:stretch;
+
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding:60px 5%;
+    }
+
+    .main{
+        padding:55px 5% 70px;
+    }
+
+    .about-card{
+        padding:25px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .vision{
+        grid-template-columns:1fr;
+    }
+
+    .developer-section{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .dev-badge{
+        width:100%;
+    }
+
+    .footer-content{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <div class="logo">
+            S
+        </div>
+
+        <div>
+
+            <h2>
+                Siinaaf School Hub
+            </h2>
+
+            <span>
+                Smart Learning Platform
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <div
+        class="menu"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </div>
+
+
+    <div
+        class="nav-links"
+        id="navLinks"
+    >
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="notes.html">
+            Notes
+        </a>
+
+        <a href="questions.html">
+            Questions
+        </a>
+
+        <a href="library.html">
+            Library
+        </a>
+
+        <a href="gallery.html">
+            Gallery
+        </a>
+
+        <a
+            href="about.html"
+            class="active"
+        >
+            About
+        </a>
+
+        <a
+            href="developer.html"
+            class="developer"
+        >
+            Developer
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-inner">
+
+        <div class="badge">
+            🎓 ABOUT SIINAAF SCHOOL HUB
+        </div>
+
+        <h1>
+
+            Learn Better.
+            <span>
+                Go Further.
+            </span>
+
+        </h1>
+
+        <p>
+
+            Siinaaf School Hub is a modern educational
+            platform designed to bring notes, questions,
+            books, images and other learning resources
+            together in one organized place.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+
+    <!-- ABOUT -->
+
+    <section class="about-card">
+
+        <h2>
+            What is Siinaaf School Hub?
+        </h2>
+
+        <p>
+
+            Siinaaf School Hub is a digital learning
+            platform created to make studying easier,
+            faster and more organized.
+
+        </p>
+
+        <p>
+
+            Students can access educational notes,
+            practice questions, digital books,
+            school images and other resources from
+            different sections of the platform.
+
+        </p>
+
+        <p>
+
+            The platform is designed with a simple,
+            modern and mobile-friendly interface so
+            students can use it comfortably on phones,
+            tablets and computers.
+
+        </p>
+
+    </section>
+
+
+    <!-- FEATURES TITLE -->
+
+    <div class="features-title">
+
+        <h2>
+            What You Can Find
+        </h2>
+
+        <p>
+            Everything organized for a better
+            learning experience.
+        </p>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📝
+            </div>
+
+            <h3>
+                Study Notes
+            </h3>
+
+            <p>
+
+                Access organized notes for different
+                subjects and learning topics.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ❓
+            </div>
+
+            <h3>
+                Practice Questions
+            </h3>
+
+            <p>
+
+                Practice with educational questions
+                and prepare for important examinations.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📚
+            </div>
+
+            <h3>
+                Digital Library
+            </h3>
+
+            <p>
+
+                Find books, PDFs and other study
+                resources in one digital library.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🖼️
+            </div>
+
+            <h3>
+                School Gallery
+            </h3>
+
+            <p>
+
+                View educational images, school events
+                and memorable moments.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📱
+            </div>
+
+            <h3>
+                Mobile Friendly
+            </h3>
+
+            <p>
+
+                Designed to work smoothly on smartphones,
+                tablets and desktop computers.
+
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                Simple & Fast
+            </h3>
+
+            <p>
+
+                A clean interface makes it easier to
+                find what you need without unnecessary steps.
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- VISION -->
+
+    <section class="vision">
+
+
+        <div class="vision-card">
+
+            <h3>
+                🎯 Our Mission
+            </h3>
+
+            <p>
+
+                To provide students with a centralized
+                digital environment where educational
+                materials can be accessed and organized
+                easily.
+
+            </p>
+
+        </div>
+
+
+        <div class="vision-card">
+
+            <h3>
+                🚀 Our Vision
+            </h3>
+
+            <p>
+
+                To build a modern learning platform that
+                helps students study smarter, practice
+                consistently and achieve better academic
+                results.
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- DEVELOPER -->
+
+    <section class="developer-section">
+
+        <div class="dev-info">
+
+            <h2>
+                Developer
+            </h2>
+
+            <p>
+
+                The Developer Dashboard is used to
+                manage educational content such as
+                notes, questions, images and digital
+                library resources.
+
+            </p>
+
+        </div>
+
+
+        <div class="dev-badge">
+
+            SIINAAF<br>
+            SCHOOL HUB<br>
+            <small>
+                DEVELOPER
+            </small>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <strong>
+                Siinaaf School Hub
+            </strong>
+
+            <p>
+                Learn • Practice • Succeed
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <p>
+                A smarter way to organize your learning.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 Siinaaf School Hub.
+        All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script>
+
+function toggleMenu(){
+
+    document
+    .getElementById("navLinks")
+    .classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>

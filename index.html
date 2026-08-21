@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Siinaaf School Hub | Smart Learning Platform</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --primary:#2563eb;
+    --secondary:#7c3aed;
+    --dark:#0f172a;
+    --text:#334155;
+    --muted:#64748b;
+    --bg:#f8fafc;
+    --white:#ffffff;
+    --border:#e2e8f0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Inter,Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    overflow-x:hidden;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+    position:sticky;
+    top:0;
+    z-index:999;
+    height:76px;
+    padding:0 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid rgba(226,232,240,.7);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-logo{
+    width:44px;
+    height:44px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    font-weight:900;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    box-shadow:0 8px 20px rgba(37,99,235,.25);
+}
+
+.brand-text h2{
+    font-size:18px;
+}
+
+.brand-text span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:26px;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+    color:#475569;
+    transition:.2s;
+}
+
+.nav-links a:hover{
+    color:var(--primary);
+}
+
+.nav-developer{
+    padding:11px 17px;
+    border-radius:10px;
+    background:var(--dark);
+    color:white!important;
+}
+
+.menu{
+    display:none;
+    font-size:27px;
+    cursor:pointer;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:650px;
+    padding:80px 6%;
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+    align-items:center;
+    gap:60px;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 90% 15%,rgba(124,58,237,.13),transparent 30%),
+    radial-gradient(circle at 5% 80%,rgba(37,99,235,.10),transparent 28%);
+}
+
+.hero-content{
+    max-width:680px;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 14px;
+    border-radius:30px;
+    background:#eff6ff;
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+    margin-bottom:22px;
+}
+
+.hero h1{
+    font-size:clamp(42px,6vw,72px);
+    line-height:1.02;
+    letter-spacing:-3px;
+    margin-bottom:24px;
+}
+
+.gradient-text{
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #4f46e5,
+        #7c3aed
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.hero-description{
+    max-width:600px;
+    color:var(--muted);
+    font-size:17px;
+    line-height:1.8;
+    margin-bottom:32px;
+}
+
+.hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 21px;
+    border-radius:12px;
+    font-size:14px;
+    font-weight:800;
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    transition:.25s;
+}
+
+.btn-primary{
+    color:white;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    box-shadow:0 12px 25px rgba(37,99,235,.22);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+}
+
+.btn-outline{
+    background:white;
+    border:1px solid var(--border);
+    color:var(--dark);
+}
+
+.btn-outline:hover{
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+/* HERO DASHBOARD */
+
+.hero-visual{
+    position:relative;
+    min-height:430px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.dashboard{
+    width:100%;
+    max-width:440px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 30px 70px rgba(15,23,42,.14);
+    transform:rotate(1deg);
+}
+
+.dashboard-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.dashboard-title{
+    font-size:15px;
+    font-weight:800;
+}
+
+.status{
+    font-size:11px;
+    color:#16a34a;
+    background:#f0fdf4;
+    padding:6px 9px;
+    border-radius:20px;
+}
+
+.progress-box{
+    padding:18px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#eff6ff,#f5f3ff);
+    margin-bottom:15px;
+}
+
+.progress-header{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+}
+
+.progress-header span{
+    font-size:12px;
+    color:var(--muted);
+}
+
+.progress-header strong{
+    color:var(--primary);
+}
+
+.progress{
+    width:100%;
+    height:8px;
+    border-radius:20px;
+    background:#dbeafe;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    width:76%;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+    border-radius:20px;
+}
+
+.mini-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.mini-card{
+    padding:16px;
+    border:1px solid var(--border);
+    border-radius:17px;
+}
+
+.mini-icon{
+    width:38px;
+    height:38px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eff6ff;
+    margin-bottom:12px;
+}
+
+.mini-card strong{
+    font-size:20px;
+}
+
+.mini-card p{
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+/* FLOATING */
+
+.float-card{
+    position:absolute;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:13px 15px;
+    box-shadow:0 15px 35px rgba(15,23,42,.12);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:12px;
+    font-weight:700;
+}
+
+.float-one{
+    left:-10px;
+    top:50px;
+}
+
+.float-two{
+    right:-10px;
+    bottom:50px;
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    padding:0 6%;
+    margin-top:-35px;
+    position:relative;
+    z-index:5;
+}
+
+.stats-container{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:22px;
+    box-shadow:0 15px 40px rgba(15,23,42,.07);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    overflow:hidden;
+}
+
+.stat{
+    padding:27px 20px;
+    text-align:center;
+    border-right:1px solid var(--border);
+}
+
+.stat:last-child{
+    border-right:none;
+}
+
+.stat h2{
+    font-size:27px;
+    margin-bottom:5px;
+}
+
+.stat p{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ================= GENERAL SECTION ================= */
+
+.section{
+    padding:100px 6%;
+}
+
+.section-heading{
+    max-width:700px;
+    margin:0 auto 50px;
+    text-align:center;
+}
+
+.section-label{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+
+.section-heading h2{
+    font-size:38px;
+    letter-spacing:-1px;
+    margin-bottom:13px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    line-height:1.7;
+}
+
+/* ================= SUBJECTS ================= */
+
+.subject-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.subject{
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:23px;
+    transition:.25s;
+    cursor:pointer;
+}
+
+.subject:hover{
+    transform:translateY(-6px);
+    border-color:#bfdbfe;
+    box-shadow:0 15px 35px rgba(15,23,42,.08);
+}
+
+.subject-icon{
+    width:52px;
+    height:52px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    margin-bottom:18px;
+    background:#eff6ff;
+}
+
+.subject h3{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.subject p{
+    color:var(--muted);
+    font-size:12px;
+    line-height:1.6;
+}
+
+.subject-link{
+    display:block;
+    margin-top:17px;
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ================= RESOURCES ================= */
+
+.resources{
+    background:#f1f5f9;
+}
+
+.resource-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.resource{
+    background:white;
+    border-radius:21px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    transition:.25s;
+}
+
+.resource:hover{
+    transform:translateY(-5px);
+}
+
+.resource-top{
+    height:130px;
+    padding:22px;
+    display:flex;
+    align-items:flex-end;
+    background:linear-gradient(135deg,#dbeafe,#ede9fe);
+}
+
+.resource-icon{
+    width:55px;
+    height:55px;
+    border-radius:16px;
+    background:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+    box-shadow:0 8px 20px rgba(15,23,42,.08);
+}
+
+.resource-body{
+    padding:22px;
+}
+
+.resource-body h3{
+    margin-bottom:8px;
+}
+
+.resource-body p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.6;
+}
+
+.resource-footer{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.resource-footer span{
+    font-size:11px;
+    color:var(--muted);
+}
+
+.resource-footer a{
+    color:var(--primary);
+    font-size:12px;
+    font-weight:800;
+}
+
+/* ================= EXAM ================= */
+
+.exam{
+    padding:100px 6%;
+}
+
+.exam-box{
+    border-radius:30px;
+    padding:60px;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at 90% 20%,rgba(255,255,255,.15),transparent 25%),
+    linear-gradient(135deg,#1d4ed8,#4f46e5,#7c3aed);
+}
+
+.exam-content{
+    max-width:650px;
+}
+
+.exam-content .section-label{
+    color:#dbeafe;
+}
+
+.exam h2{
+    font-size:42px;
+    letter-spacing:-1px;
+    margin-bottom:15px;
+}
+
+.exam p{
+    color:#e0e7ff;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.exam .btn{
+    background:white;
+    color:#3730a3;
+}
+
+/* ================= FEATURES ================= */
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.feature{
+    padding:27px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+}
+
+.feature-icon{
+    font-size:25px;
+    margin-bottom:17px;
+}
+
+.feature h3{
+    margin-bottom:9px;
+}
+
+.feature p{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#0b1220;
+    color:white;
+    padding:70px 6% 25px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:50px;
+}
+
+.footer-brand p{
+    color:#94a3b8;
+    line-height:1.7;
+    font-size:13px;
+    margin-top:15px;
+    max-width:320px;
+}
+
+.footer-column h4{
+    margin-bottom:17px;
+    font-size:14px;
+}
+
+.footer-column a{
+    display:block;
+    color:#94a3b8;
+    font-size:13px;
+    margin-bottom:11px;
+}
+
+.footer-column a:hover{
+    color:white;
+}
+
+.footer-bottom{
+    margin-top:50px;
+    padding-top:22px;
+    border-top:1px solid #1e293b;
+    display:flex;
+    justify-content:space-between;
+    color:#64748b;
+    font-size:11px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px){
+
+    .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .hero-content{
+        margin:auto;
+    }
+
+    .hero-description{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-actions{
+        justify-content:center;
+    }
+
+    .hero-visual{
+        max-width:500px;
+        width:100%;
+        margin:auto;
+    }
+
+    .subject-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .resource-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .feature-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:0 5%;
+    }
+
+    .nav-links{
+        display:none;
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        align-items:stretch;
+        padding:20px 6%;
+        border-bottom:1px solid var(--border);
+    }
+
+    .nav-links.active{
+        display:flex;
+    }
+
+    .nav-links a{
+        padding:12px 0;
+    }
+
+    .menu{
+        display:block;
+    }
+
+    .hero{
+        padding:65px 5%;
+    }
+
+    .hero h1{
+        letter-spacing:-2px;
+    }
+
+    .float-card{
+        display:none;
+    }
+
+    .stats{
+        padding:0 5%;
+        margin-top:-15px;
+    }
+
+    .stats-container{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat{
+        border-bottom:1px solid var(--border);
+    }
+
+    .stat:nth-child(2){
+        border-right:none;
+    }
+
+    .section,
+    .exam{
+        padding:70px 5%;
+    }
+
+    .section-heading h2{
+        font-size:30px;
+    }
+
+    .subject-grid,
+    .resource-grid,
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .exam-box{
+        padding:35px 25px;
+    }
+
+    .exam h2{
+        font-size:32px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+        gap:35px 20px;
+    }
+
+    .footer-bottom{
+        flex-direction:column;
+        gap:10px;
+    }
+}
+
+@media(max-width:450px){
+
+    .brand-text span{
+        display:none;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .dashboard{
+        transform:none;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="brand">
+
+        <div class="brand-logo">S</div>
+
+        <div class="brand-text">
+            <h2>Siinaaf School Hub</h2>
+            <span>Smart Learning Platform</span>
+        </div>
+
+    </a>
+
+    <div class="menu" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links" id="navLinks">
+
+        <a href="index.html">Home</a>
+        <a href="notes.html">Notes</a>
+        <a href="questions.html">Questions</a>
+        <a href="library.html">Library</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
+
+        <a href="developer.html" class="nav-developer">
+            Developer
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            ✦ YOUR COMPLETE LEARNING HUB
+        </div>
+
+        <h1>
+            Learn.
+            <span class="gradient-text">Practice.</span>
+            Succeed.
+        </h1>
+
+        <p class="hero-description">
+            Siinaaf School Hub brings your notes, questions,
+            digital books, visual resources and entrance exam
+            preparation into one powerful learning platform.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="notes.html" class="btn btn-primary">
+                📚 Explore Notes
+            </a>
+
+            <a href="questions.html" class="btn btn-outline">
+                📝 Practice Questions
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD PREVIEW -->
+
+    <div class="hero-visual">
+
+        <div class="float-card float-one">
+            🎯 Entrance Preparation
+        </div>
+
+        <div class="float-card float-two">
+            ⚡ Learning Progress 76%
+        </div>
+
+        <div class="dashboard">
+
+            <div class="dashboard-top">
+
+                <div class="dashboard-title">
+                    Student Learning Dashboard
+                </div>
+
+                <div class="status">
+                    ● Active
+                </div>
+
+            </div>
+
+
+            <div class="progress-box">
+
+                <div class="progress-header">
+
+                    <span>Overall Progress</span>
+
+                    <strong>76%</strong>
+
+                </div>
+
+                <div class="progress">
+                    <span></span>
+                </div>
+
+            </div>
+
+
+            <div class="mini-grid">
+
+                <div class="mini-card">
+
+                    <div class="mini-icon">📚</div>
+
+                    <strong>48</strong>
+
+                    <p>Study Notes</p>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <div class="mini-icon">📝</div>
+
+                    <strong>320</strong>
+
+                    <p>Practice Questions</p>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <div class="mini-icon">📖</div>
+
+                    <strong>24</strong>
+
+                    <p>Digital Books</p>
+
+                </div>
+
+
+                <div class="mini-card">
+
+                    <div class="mini-icon">🎯</div>
+
+                    <strong>12</strong>
+
+                    <p>Mock Exams</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="stats-container">
+
+        <div class="stat">
+            <h2>8+</h2>
+            <p>Learning Areas</p>
+        </div>
+
+        <div class="stat">
+            <h2>100+</h2>
+            <p>Study Resources</p>
+        </div>
+
+        <div class="stat">
+            <h2>500+</h2>
+            <p>Practice Questions</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Learning Access</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUBJECTS ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Subjects
+        </div>
+
+        <h2>
+            Build Strong Knowledge
+        </h2>
+
+        <p>
+            Access organized learning materials
+            across the subjects you need most.
+        </p>
+
+    </div>
+
+
+    <div class="subject-grid">
+
+        <div class="subject">
+
+            <div class="subject-icon">📐</div>
+
+            <h3>Mathematics</h3>
+
+            <p>
+                Functions, algebra, geometry,
+                statistics, logarithms and more.
+            </p>
+
+            <span class="subject-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+        <div class="subject">
+
+            <div class="subject-icon">⚛️</div>
+
+            <h3>Physics</h3>
+
+            <p>
+                Mechanics, electricity, waves,
+                heat, energy and modern physics.
+            </p>
+
+            <span class="subject-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+        <div class="subject">
+
+            <div class="subject-icon">🧪</div>
+
+            <h3>Chemistry</h3>
+
+            <p>
+                Reactions, stoichiometry, bonding,
+                organic chemistry and more.
+            </p>
+
+            <span class="subject-link">
+                Explore →
+            </span>
+
+        </div>
+
+
+        <div class="subject">
+
+            <div class="subject-icon">🧬</div>
+
+            <h3>Biology</h3>
+
+            <p>
+                Cells, genetics, ecology,
+                physiology and life sciences.
+            </p>
+
+            <span class="subject-link">
+                Explore →
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESOURCES ================= -->
+
+<section class="section resources">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Learning Resources
+        </div>
+
+        <h2>
+            Everything You Need
+        </h2>
+
+        <p>
+            One platform designed to organize
+            your entire learning experience.
+        </p>
+
+    </div>
+
+
+    <div class="resource-grid">
+
+        <div class="resource">
+
+            <div class="resource-top">
+                <div class="resource-icon">📚</div>
+            </div>
+
+            <div class="resource-body">
+
+                <h3>Smart Notes</h3>
+
+                <p>
+                    Read structured notes,
+                    topic summaries and important
+                    concepts.
+                </p>
+
+                <div class="resource-footer">
+
+                    <span>Study Materials</span>
+
+                    <a href="notes.html">
+                        Open →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="resource">
+
+            <div class="resource-top">
+                <div class="resource-icon">📝</div>
+            </div>
+
+            <div class="resource-body">
+
+                <h3>Practice Center</h3>
+
+                <p>
+                    Test yourself with concept,
+                    calculation and exam-style
+                    questions.
+                </p>
+
+                <div class="resource-footer">
+
+                    <span>Practice</span>
+
+                    <a href="questions.html">
+                        Practice →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="resource">
+
+            <div class="resource-top">
+                <div class="resource-icon">📖</div>
+            </div>
+
+            <div class="resource-body">
+
+                <h3>Digital Library</h3>
+
+                <p>
+                    Keep educational books,
+                    PDFs and reference materials
+                    in one place.
+                </p>
+
+                <div class="resource-footer">
+
+                    <span>Books & PDFs</span>
+
+                    <a href="library.html">
+                        Browse →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ENTRANCE EXAM ================= -->
+
+<section class="exam">
+
+    <div class="exam-box">
+
+        <div class="exam-content">
+
+            <div class="section-label">
+                Exam Preparation
+            </div>
+
+            <h2>
+                Prepare Like the Real Exam.
+            </h2>
+
+            <p>
+                Challenge yourself with carefully
+                structured practice questions,
+                timed tests and entrance-exam
+                preparation resources.
+            </p>
+
+            <a href="questions.html" class="btn">
+                🎯 Start Practice
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="section">
+
+    <div class="section-heading">
+
+        <div class="section-label">
+            Platform
+        </div>
+
+        <h2>
+            Designed for Better Learning
+        </h2>
+
+        <p>
+            Simple tools, organized content and
+            a modern learning experience.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature">
+
+            <div class="feature-icon">📱</div>
+
+            <h3>Mobile First</h3>
+
+            <p>
+                Designed to work beautifully
+                on Android phones, tablets
+                and computers.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🔎</div>
+
+            <h3>Easy to Find</h3>
+
+            <p>
+                Organized content makes it
+                easier to find the exact
+                material you need.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">⚡</div>
+
+            <h3>Fast Experience</h3>
+
+            <p>
+                Lightweight interface designed
+                for fast navigation and
+                smooth learning.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🎯</div>
+
+            <h3>Exam Focused</h3>
+
+            <p>
+                Practice questions can be
+                organized specifically for
+                entrance exam preparation.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🔐</div>
+
+            <h3>Developer Control</h3>
+
+            <p>
+                Authorized developer tools
+                allow content to be managed
+                from one dashboard.
+            </p>
+
+        </div>
+
+
+        <div class="feature">
+
+            <div class="feature-icon">🚀</div>
+
+            <h3>Built to Grow</h3>
+
+            <p>
+                The platform can later support
+                accounts, cloud storage,
+                quizzes and more.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div class="footer-brand">
+
+            <div class="brand">
+
+                <div class="brand-logo">S</div>
+
+                <div class="brand-text">
+                    <h2 style="color:white;">
+                        Siinaaf School Hub
+                    </h2>
+                    <span style="color:#64748b;">
+                        Smart Learning Platform
+                    </span>
+                </div>
+
+            </div>
+
+            <p>
+                A modern educational hub for
+                learning, practice and exam
+                preparation.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Learn</h4>
+
+            <a href="notes.html">Notes</a>
+            <a href="questions.html">Questions</a>
+            <a href="library.html">Digital Library</a>
+            <a href="gallery.html">Gallery</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Platform</h4>
+
+            <a href="#">Subjects</a>
+            <a href="#">Entrance Exam</a>
+            <a href="#">Study Progress</a>
+            <a href="#">About</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>Management</h4>
+
+            <a href="developer.html">
+                Developer
+            </a>
+
+            <a href="#">
+                Content Management
+            </a>
+
+            <a href="#">
+                Resources
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            © 2026 Siinaaf School Hub
+        </span>
+
+        <span>
+            Learn • Practice • Succeed
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+function toggleMenu(){
+
+    const nav =
+        document.getElementById("navLinks");
+
+    nav.classList.toggle("active");
+
+}
+
+</script>
+
+</body>
+</html>
